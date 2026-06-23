@@ -79,9 +79,15 @@ function initGame(cat: string, wotd?: { word: string; category: string }): GameS
 export function GamePage() {
   const { currentPlayer, recordGame } = useGame();
 
-  /* Campaign state */
-  const [levelNumber, setLevelNumber] = useState(1);           // 1-40
+  /* Campaign state — persisted per player */
+  const savedLevel = parseInt(localStorage.getItem(`campaign_level_${currentPlayer?.id}`) ?? "1");
+  const [levelNumber, setLevelNumber] = useState(() => isNaN(savedLevel) ? 1 : Math.min(savedLevel, 40));
   const [campaignMode, setCampaignMode] = useState(true);
+
+  const advanceLevel = (n: number) => {
+    setLevelNumber(n);
+    if (currentPlayer) localStorage.setItem(`campaign_level_${currentPlayer.id}`, String(n));
+  };
   const [showPhaseComplete, setShowPhaseComplete] = useState(false);
   const [showChampion, setShowChampion] = useState(false);
 
@@ -212,7 +218,7 @@ export function GamePage() {
     setShowPhaseComplete(false); setShowChampion(false);
     const newLevel = levelNumber + 1;
     if (newLevel > 40) { setShowChampion(true); return; }
-    setLevelNumber(newLevel);
+    advanceLevel(newLevel);
     const cat = ALL_CATEGORIES[Math.floor(Math.random() * ALL_CATEGORIES.length)];
     launchGame(cat, getPhaseForLevel(newLevel));
   };
@@ -270,7 +276,7 @@ export function GamePage() {
         ))}
       </div>
       <div className="flex gap-3">
-        <button onClick={() => { setLevelNumber(1); setCampaignMode(true); setShowChampion(false); retryLevel(); }}
+        <button onClick={() => { advanceLevel(1); setCampaignMode(true); setShowChampion(false); retryLevel(); }}
           className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold hover:scale-105 transition-all">
           🔄 Play Again from Level 1
         </button>
