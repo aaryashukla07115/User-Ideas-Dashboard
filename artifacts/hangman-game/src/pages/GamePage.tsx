@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useLocation } from "wouter";
 import { useGame } from "@/context/GameContext";
+import { playCorrect, playWrong, playWin, playLose, playKeyClick } from "@/lib/sounds";
 
 const WORDS_BY_CATEGORY: Record<string, string[]> = {
   Programming: ["PYTHON", "VARIABLE", "FUNCTION", "ALGORITHM", "DEBUGGING", "COMPILER", "ITERATOR", "RECURSION", "BOOLEAN", "INTEGER"],
@@ -46,6 +47,7 @@ export function GamePage() {
   const [game, setGame] = useState<GameState>(() => initGame("Programming"));
   const [shake, setShake] = useState(false);
   const [lastGuess, setLastGuess] = useState<{ letter: string; correct: boolean } | null>(null);
+  const [muted, setMuted] = useState(false);
 
   const wrongCount = game.wrong.length;
   const displayWord = game.word.split("").map(l => (game.guessed.has(l) ? l : "_"));
@@ -56,22 +58,28 @@ export function GamePage() {
   const handleGuess = useCallback((letter: string) => {
     if (isDone || game.guessed.has(letter)) return;
 
+    if (!muted) playKeyClick();
+
+    const isCorrect = game.word.includes(letter);
+
     setGame(prev => {
       const newGuessed = new Set(prev.guessed).add(letter);
-      const isCorrect = prev.word.includes(letter);
       const newWrong = isCorrect ? prev.wrong : [...prev.wrong, letter];
       const allRevealed = prev.word.split("").every(l => newGuessed.has(l));
       const newStatus = allRevealed ? "won" : newWrong.length >= MAX_WRONG ? "lost" : "playing";
       return { ...prev, guessed: newGuessed, wrong: newWrong, status: newStatus };
     });
 
-    const isCorrect = game.word.includes(letter);
     setLastGuess({ letter, correct: isCorrect });
-    if (!isCorrect) {
+
+    if (isCorrect) {
+      if (!muted) playCorrect();
+    } else {
+      if (!muted) playWrong();
       setShake(true);
       setTimeout(() => setShake(false), 400);
     }
-  }, [game.word, game.guessed, isDone]);
+  }, [game.word, game.guessed, isDone, muted]);
 
   useEffect(() => {
     if (isDone && currentPlayer) {
@@ -84,6 +92,9 @@ export function GamePage() {
         category: game.category,
         duration,
       });
+      if (!muted) {
+        setTimeout(() => { isWon ? playWin() : playLose(); }, 100);
+      }
     }
   }, [isDone]);
 
@@ -124,6 +135,17 @@ export function GamePage() {
           >
             {ALL_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
           </select>
+          <button
+            onClick={() => setMuted(m => !m)}
+            title={muted ? "Unmute sounds" : "Mute sounds"}
+            className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg transition-all border ${
+              muted
+                ? "bg-muted/50 border-border text-muted-foreground"
+                : "bg-primary/10 border-primary/30 text-primary hover:bg-primary/20"
+            }`}
+          >
+            {muted ? "🔇" : "🔊"}
+          </button>
           <button
             onClick={() => startNew()}
             className="px-4 py-2 rounded-xl bg-secondary text-secondary-foreground text-sm font-medium hover:bg-primary/20 hover:text-primary transition-all"
