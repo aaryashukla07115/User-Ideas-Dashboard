@@ -418,10 +418,27 @@ export function GamePage() {
                   )}
                 </div>
               )}
-              <button onClick={() => startNew()}
-                className="mt-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold hover:scale-105 transition-all shadow-lg">
-                Play Again
-              </button>
+              <div className="flex gap-3 mt-2 justify-center flex-wrap">
+                {isWon && (
+                  <button
+                    onClick={() => {
+                      const order: Difficulty[] = ["Easy", "Medium", "Hard", "Timed"];
+                      const next = order[Math.min(order.indexOf(difficulty) + 1, order.length - 1)];
+                      startNew({ diff: next });
+                    }}
+                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold hover:scale-105 transition-all shadow-lg flex items-center gap-2"
+                  >
+                    ▶ Next Level
+                    <span className="text-xs opacity-80">
+                      {difficulty === "Easy" ? "(Medium)" : difficulty === "Medium" ? "(Hard)" : difficulty === "Hard" ? "(Timed)" : "(Timed)"}
+                    </span>
+                  </button>
+                )}
+                <button onClick={() => startNew()}
+                  className={`px-6 py-2.5 rounded-xl font-bold hover:scale-105 transition-all shadow-lg ${isWon ? "bg-secondary text-secondary-foreground" : "bg-gradient-to-r from-purple-600 to-cyan-500 text-white"}`}>
+                  ↻ Play Again
+                </button>
+              </div>
             </div>
           )}
 
