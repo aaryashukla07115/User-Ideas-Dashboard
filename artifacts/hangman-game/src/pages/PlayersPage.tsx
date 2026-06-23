@@ -1,17 +1,21 @@
 import { useState } from "react";
 import { useGame, Player } from "@/context/GameContext";
 
+const AVATARS = ["🦁","🐯","🦊","🐺","🦝","🐸","🦄","🐉","🦋","🐙","🦖","🤖","🧙","🥷","👾","🦸","🐼","🦩","🐬","🦅","🌟","⚡","🎭","🎯"];
+
 export function PlayersPage() {
   const { players, currentPlayer, setCurrentPlayer, addPlayer, gameHistory } = useGame();
   const [newName, setNewName] = useState("");
+  const [newAvatar, setNewAvatar] = useState(AVATARS[0]);
   const [showForm, setShowForm] = useState(false);
   const [sortBy, setSortBy] = useState<"wins" | "winRate" | "streak">("wins");
 
   const handleAdd = () => {
     if (!newName.trim()) return;
-    const p = addPlayer(newName.trim());
+    const p = addPlayer(newName.trim(), newAvatar);
     setCurrentPlayer(p);
     setNewName("");
+    setNewAvatar(AVATARS[0]);
     setShowForm(false);
   };
 
@@ -41,6 +45,17 @@ export function PlayersPage() {
       {showForm && (
         <div className="glass-card rounded-2xl p-5 border border-primary/30">
           <h3 className="text-lg font-bold text-foreground mb-4">New Player</h3>
+          <div className="mb-3">
+            <label className="text-xs text-muted-foreground mb-2 block">Choose Avatar</label>
+            <div className="grid grid-cols-12 gap-1">
+              {AVATARS.map(av => (
+                <button key={av} onClick={() => setNewAvatar(av)}
+                  className={`aspect-square rounded-lg text-base flex items-center justify-center border transition-all ${newAvatar === av ? "bg-primary/20 border-primary scale-110" : "bg-card border-input hover:bg-primary/10"}`}>
+                  {av}
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="flex gap-3">
             <input
               type="text"
