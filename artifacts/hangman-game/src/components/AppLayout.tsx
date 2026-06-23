@@ -9,10 +9,11 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { label: "Dashboard", path: "/", icon: "📊" },
-  { label: "Play Game", path: "/play", icon: "🎮" },
-  { label: "Players", path: "/players", icon: "👥" },
-  { label: "Python Code", path: "/python", icon: "🐍" },
+  { label: "Dashboard",    path: "/",             icon: "📊" },
+  { label: "Play Game",   path: "/play",          icon: "🎮" },
+  { label: "Players",     path: "/players",       icon: "👥" },
+  { label: "Achievements",path: "/achievements",  icon: "🏅" },
+  { label: "Python Code", path: "/python",        icon: "🐍" },
 ];
 
 export function AppLayout({ children }: { children: ReactNode }) {

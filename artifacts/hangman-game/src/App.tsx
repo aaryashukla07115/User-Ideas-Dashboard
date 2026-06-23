@@ -8,6 +8,7 @@ import { GamePage } from "@/pages/GamePage";
 import { DashboardPage } from "@/pages/DashboardPage";
 import { PlayersPage } from "@/pages/PlayersPage";
 import { PythonCodePage } from "@/pages/PythonCodePage";
+import { AchievementsPage } from "@/pages/AchievementsPage";
 import { LoginPage } from "@/pages/LoginPage";
 import { GameProvider } from "@/context/GameContext";
 
@@ -20,6 +21,7 @@ function Router() {
         <Route path="/" component={DashboardPage} />
         <Route path="/play" component={GamePage} />
         <Route path="/players" component={PlayersPage} />
+        <Route path="/achievements" component={AchievementsPage} />
         <Route path="/python" component={PythonCodePage} />
       </Switch>
     </AppLayout>
