@@ -32,9 +32,12 @@ export function AppLayout({ children }: { children: ReactNode }) {
       >
         {/* Logo */}
         <div className="flex items-center gap-3 px-4 py-5 border-b border-sidebar-border">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 to-cyan-400 flex items-center justify-center text-lg font-bold shadow-lg flex-shrink-0">
-            H
-          </div>
+          <img
+            src="/logo.svg"
+            alt="HangmanPro Logo"
+            className="w-9 h-9 rounded-xl shadow-lg flex-shrink-0"
+            style={{ filter: "drop-shadow(0 0 8px rgba(147,51,234,0.5))" }}
+          />
           {sidebarOpen && (
             <div className="overflow-hidden">
               <div className="font-bold text-sidebar-foreground text-base leading-tight">HangmanPro</div>

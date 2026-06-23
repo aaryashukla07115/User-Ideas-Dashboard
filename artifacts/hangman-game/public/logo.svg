@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="fig" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e9d5ff"/>
+      <stop offset="100%" stop-color="#a5f3fc"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Rounded square background -->
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect width="64" height="64" rx="16" fill="rgba(0,0,0,0.15)"/>
+
+  <!-- Gallows structure -->
+  <g filter="url(#glow)" stroke="url(#fig)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Base -->
+    <line x1="10" y1="55" x2="38" y2="55" stroke-width="3"/>
+    <!-- Pole -->
+    <line x1="20" y1="55" x2="20" y2="10" stroke-width="2.5"/>
+    <!-- Top beam -->
+    <line x1="20" y1="10" x2="42" y2="10" stroke-width="2.5"/>
+    <!-- Rope -->
+    <line x1="42" y1="10" x2="42" y2="18" stroke-width="2"/>
+  </g>
+
+  <!-- Hangman figure (stylized, alive & happy) -->
+  <g filter="url(#glow)">
+    <!-- Head -->
+    <circle cx="42" cy="24" r="6" stroke="url(#fig)" stroke-width="2.2" fill="rgba(167,139,250,0.15)"/>
+    <!-- Happy face -->
+    <path d="M39.5 24.5 Q42 27 44.5 24.5" stroke="#a5f3fc" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <circle cx="40.5" cy="22.5" r="0.8" fill="#e9d5ff"/>
+    <circle cx="43.5" cy="22.5" r="0.8" fill="#e9d5ff"/>
+    <!-- Body -->
+    <line x1="42" y1="30" x2="42" y2="44" stroke="url(#fig)" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Left arm -->
+    <line x1="42" y1="36" x2="35" y2="41" stroke="url(#fig)" stroke-width="2" stroke-linecap="round"/>
+    <!-- Right arm — waving! -->
+    <line x1="42" y1="34" x2="50" y2="28" stroke="url(#fig)" stroke-width="2" stroke-linecap="round"/>
+    <!-- Left leg -->
+    <line x1="42" y1="44" x2="36" y2="52" stroke="url(#fig)" stroke-width="2" stroke-linecap="round"/>
+    <!-- Right leg -->
+    <line x1="42" y1="44" x2="48" y2="52" stroke="url(#fig)" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Letter dashes at bottom left -->
+  <g opacity="0.7">
+    <rect x="8" y="48" width="6" height="2" rx="1" fill="#c4b5fd"/>
+    <rect x="16" y="48" width="4" height="2" rx="1" fill="#67e8f9"/>
+    <rect x="22" y="48" width="6" height="2" rx="1" fill="#c4b5fd"/>
+  </g>
+</svg>
