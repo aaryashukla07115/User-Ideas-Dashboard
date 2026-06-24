@@ -1,0 +1,18 @@
+kind = "web"
+previewPath = "/hangman-python/"
+title = "HangmanPro Python"
+version = "1.0.0"
+id = "artifacts/hangman-python"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/hangman-python/" ]
+localPort = 18990
+
+[services.development]
+run = "streamlit run artifacts/hangman-python/app.py --server.port 18990 --server.address 0.0.0.0 --server.headless true --server.enableCORS false --server.enableXsrfProtection false"
+
+[services.env]
+PORT = "18990"
+BASE_PATH = "/hangman-python/"
